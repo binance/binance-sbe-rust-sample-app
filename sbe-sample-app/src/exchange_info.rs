@@ -177,6 +177,7 @@ fn serialize_symbol_status<S: Serializer>(
         EndOfDay => "END_OF_DAY",
         Halt => "HALT",
         Break => "BREAK",
+        CancelOnly => "CANCEL_ONLY",
         NonRepresentable => "NON_REPRESENTABLE",
         NullVal => return serializer.serialize_none(),
     };
@@ -227,6 +228,7 @@ fn serialize_self_trade_prevention_mode<S: Serializer>(
         ExpireMaker => "EXPIRE_MAKER",
         ExpireBoth => "EXPIRE_BOTH",
         Decrement => "DECREMENT",
+        Transfer => "TRANSFER",
         NonRepresentable => "NON_REPRESENTABLE",
         NullVal => return serializer.serialize_none(),
     };

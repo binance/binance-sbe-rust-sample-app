@@ -1,6 +1,7 @@
 [workspace]
 members = [
     "spot_sbe",
+    "spot_stream",
     "sbe-sample-app",
 ]
 resolver = "2"

@@ -44,6 +44,7 @@ use std::io::{self, Read};
 
 mod exchange_info;
 mod rate_limit;
+mod stream;
 mod websocket;
 
 fn read_payload(mut stream: impl Read) -> io::Result<Vec<u8>> {
@@ -277,6 +278,13 @@ fn decode_websocket_metadata(
 }
 
 fn main() -> anyhow::Result<()> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match args.as_slice() {
+        [] => {}
+        [flag] if flag == "--stream" => return stream::run(),
+        _ => bail!("Usage: sbe-sample-app [--stream]"),
+    }
+
     let payload = read_payload(io::stdin())?;
     let mut decoder = MessageHeaderDecoder::default().wrap(ReadBuf::new(&payload), 0);
     // A separate "ErrorResponse" message is returned for errors and its format
